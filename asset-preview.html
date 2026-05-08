@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asset Preview</title>
+    <style>
+      :root {
+        color: #21332b;
+        background: #f4faf6;
+        font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+
+      header {
+        padding: 28px 20px 18px;
+        background: #d8f3e1;
+        border-bottom: 4px solid #1f8a70;
+      }
+
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px 20px 52px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+
+      h2 {
+        margin-top: 34px;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #b9d8c4;
+        font-size: 21px;
+      }
+
+      h3 {
+        font-size: 16px;
+      }
+
+      .lede,
+      .note {
+        margin-top: 8px;
+        max-width: 780px;
+        line-height: 1.6;
+      }
+
+      .summary,
+      .grid {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .summary {
+        grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      }
+
+      .grid {
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      }
+
+      .wide-grid {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .summary-item,
+      .tile,
+      .status-list,
+      .size-list,
+      .sprite-box {
+        border: 1px solid #b9d8c4;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+
+      .summary-item,
+      .status-list,
+      .size-list,
+      .sprite-box {
+        padding: 12px;
+      }
+
+      .summary-item strong {
+        display: block;
+        margin-bottom: 4px;
+        color: #0f6f5e;
+      }
+
+      .tile {
+        min-height: 220px;
+        margin: 0;
+        padding: 10px;
+      }
+
+      .tile img {
+        display: block;
+        width: 100%;
+        height: 140px;
+        object-fit: contain;
+        margin-bottom: 10px;
+        border: 1px solid #d7e8dc;
+        border-radius: 6px;
+        background: #eef7ff;
+      }
+
+      .tile.background img {
+        object-fit: cover;
+      }
+
+      .tile.panel {
+        min-height: 260px;
+        background: linear-gradient(180deg, #fffdf7, #f5f4eb);
+      }
+
+      .tile.panel img {
+        height: 168px;
+        background: #fff8ea;
+      }
+
+      .tile.panel.sheet img {
+        height: 232px;
+      }
+
+      .tile figcaption {
+        display: grid;
+        gap: 4px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .path {
+        color: #557067;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 12px;
+      }
+
+      .state {
+        display: inline-flex;
+        width: fit-content;
+        padding: 3px 7px;
+        border-radius: 6px;
+        background: #f8df59;
+        color: #3d3211;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .state.ready {
+        background: #bce784;
+        color: #214a19;
+      }
+
+      .state.missing,
+      .state.warn {
+        background: #ff9a8c;
+        color: #541b14;
+      }
+
+      .placeholder {
+        display: grid;
+        width: 100%;
+        height: 140px;
+        place-items: center;
+        margin-bottom: 10px;
+        border: 1px dashed #9fb7ad;
+        border-radius: 6px;
+        background: #f0f5f2;
+        color: #48635a;
+        text-align: center;
+        padding: 12px;
+      }
+
+      .size-list ul,
+      .status-list ul {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+
+      .sprite-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 18px;
+        margin-top: 16px;
+      }
+
+      .sprite-stage {
+        width: var(--frame-width);
+        height: var(--frame-height);
+        max-width: 100%;
+        aspect-ratio: 1 / 1;
+        margin: 12px auto;
+        background-repeat: no-repeat;
+        background-position: 0 0;
+        background-size: var(--sheet-width) var(--frame-height);
+        animation: sprite-play 900ms steps(var(--frames)) infinite;
+      }
+
+      .sprite-stage.missing {
+        display: grid;
+        place-items: center;
+        border: 1px dashed #9fb7ad;
+        border-radius: 6px;
+        background: #f0f5f2;
+        animation: none;
+      }
+
+      @keyframes sprite-play {
+        to {
+          background-position: calc(var(--sheet-width) * -1) 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Asset Preview</h1>
+      <p class="lede">Manifest counts, final PNGs, spritesheets, guide graphics, effects, minigame icons, and overlays are checked here.</p>
+    </header>
+    <main>
+      <section>
+        <h2>Manifest</h2>
+        <div id="summary" class="summary"></div>
+      </section>
+
+      <section>
+        <h2>Size Warnings</h2>
+        <div id="size-report" class="size-list">Loading size report...</div>
+      </section>
+
+      <section>
+        <h2>Required Assets</h2>
+        <div id="asset-status" class="status-list">Checking files...</div>
+      </section>
+
+      <section>
+        <h2>Eggs</h2>
+        <div id="eggs" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Children</h2>
+        <div id="children" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Adult Samples</h2>
+        <div id="adult-samples" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Backgrounds</h2>
+        <div id="backgrounds" class="grid wide-grid"></div>
+      </section>
+
+      <section>
+        <h2>Spritesheets</h2>
+        <div id="spritesheets" class="sprite-row"></div>
+      </section>
+
+      <section>
+        <h2>Tutorial Guides</h2>
+        <div id="tutorial-assets" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Hatch And Evolve Effects</h2>
+        <div id="effect-assets" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Status Effects</h2>
+        <div id="status-effect-assets" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Minigame Icons</h2>
+        <div id="minigame-icon-assets" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Minigame Playfields</h2>
+        <div id="minigame-playfields" class="grid wide-grid"></div>
+      </section>
+
+      <section>
+        <h2>Background Overlays</h2>
+        <div id="background-overlay-assets" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>AI Sheet References</h2>
+        <div id="references" class="grid wide-grid"></div>
+      </section>
+
+      <section>
+        <h2>QA Assets</h2>
+        <div id="qa-assets" class="grid wide-grid"></div>
+      </section>
+
+      <section>
+        <h2>AI PNG Panels</h2>
+        <div id="ui-panels" class="grid wide-grid"></div>
+      </section>
+    </main>
+
+    <script type="module">
+      const FRAME_SIZE = { egg: 256, child: 320, adult: 360 };
+      const RESULT_TYPES = ["balanced", "lovely", "wild", "wise", "sleepy", "gourmet", "rare", "neglect"];
+      const EGG_IDS = ["egg_leaf", "egg_drop", "egg_spark", "egg_flame", "egg_cloud", "egg_moon", "egg_stone", "egg_berry"];
+      const EXTRA_ASSETS = {
+        tutorial: ["pointer_tap", "pointer_drag", "guide_arrow", "guide_sparkle"],
+        effects: ["hatch_glow", "hatch_crack_spark", "evolve_glow", "evolve_stars", "new_dex_badge"],
+        statusEffects: ["hungry_bubble", "happy_spark", "clean_sparkle", "sleepy_zzz", "messy_dust"],
+        minigameIcons: [
+          "minigame_food_catch",
+          "minigame_star_follow",
+          "minigame_bubble_wash",
+          "minigame_blanket_set",
+          "minigame_memory_cards",
+          "minigame_cloud_jump",
+          "minigame_seed_care",
+          "minigame_clue_find"
+        ],
+        backgroundOverlays: ["leaf_overlay", "water_overlay", "spark_overlay", "sleep_overlay", "rain_overlay"]
+      };
+      const QA_BACKGROUND_ASSETS = [
+        ["Egg Select Background", "assets/backgrounds/egg_select_bg_ai.png", "background"],
+        ["Storybook Background", "assets/backgrounds/room_storybook_day.png", "background"],
+        ["Collection Album Background", "assets/backgrounds/collection_album_bg_ai.png", "background"]
+      ];
+      const PANEL_ASSETS = [
+        ["Storybook UI Atlas", "assets/ui/panels/storybook_ui_atlas.png", "panel sheet"],
+        ["Wood Nameplate", "assets/ui/panels/wood_nameplate_ai.png", "panel"],
+        ["Paper Panel", "assets/ui/panels/paper_panel_ai.png", "panel"],
+        ["Yellow Button", "assets/ui/panels/button_yellow_ai.png", "panel"],
+        ["Green Button", "assets/ui/panels/button_green_ai.png", "panel"],
+        ["Orange Button", "assets/ui/panels/button_orange_ai.png", "panel"],
+        ["Aqua Button", "assets/ui/panels/button_aqua_ai.png", "panel"],
+        ["Action Dock", "assets/ui/panels/action_dock_ai.png", "panel"]
+      ];
+      const PLAYFIELD_ASSETS = [
+        ["Playfield Atlas", "assets/ui/minigames/minigame_playfields_ai_atlas.png", "background"],
+        ["Bubble Wash Playfield", "assets/ui/minigames/playfield_bubble_wash_ai.png", "background"],
+        ["Food Catch Playfield", "assets/ui/minigames/playfield_food_catch_ai.png", "background"],
+        ["Blanket Set Playfield", "assets/ui/minigames/playfield_blanket_set_ai.png", "background"],
+        ["Star Follow Playfield", "assets/ui/minigames/playfield_star_follow_ai.png", "background"],
+        ["Memory Cards Playfield", "assets/ui/minigames/playfield_memory_cards_ai.png", "background"],
+        ["Cloud Jump Playfield", "assets/ui/minigames/playfield_cloud_jump_ai.png", "background"],
+        ["Seed Care Playfield", "assets/ui/minigames/playfield_seed_care_ai.png", "background"],
+        ["Clue Find Playfield", "assets/ui/minigames/playfield_clue_find_ai.png", "background"]
+      ];
+      const REFERENCES = [
+        ["Egg source sheet", "assets/_ai_sheets/eggs_4x2.png"],
+        ["UI atlas source", "assets/_ai_sheets/ui_atlas.png"],
+        ["Leaf children source", "assets/_ai_sheets/children_leaf_4x1.png"],
+        ["Drop children source", "assets/_ai_sheets/children_drop_4x1.png"],
+        ["Leaf care adults source", "assets/_ai_sheets/adults_leaf_care_8x1.png"],
+        ["Drop adults source", "assets/_ai_sheets/adults_drop_8x4.png"]
+      ];
+
+      const manifestResult = await fetchJson("./assets/manifest.json");
+      const sizeReportResult = await fetchJson("./assets/asset-size-report.json");
+      const manifest = manifestResult.data;
+
+      renderSummary(manifestResult, manifest);
+      renderSizeReport(sizeReportResult);
+      renderAssetStatus(manifest);
+      renderTiles("#eggs", EGG_IDS.map((id) => [id, findFile(manifest?.eggs, id) ?? `assets/png/eggs/${id}.png`]));
+      renderTiles("#children", (manifest?.children ?? []).map((item) => [item.id, item.file]));
+      renderTiles("#adult-samples", RESULT_TYPES.map((type) => {
+        const adult = manifest?.adults?.find((item) => item.resultType === type || item.type === type);
+        return [type, adult?.file ?? `assets/png/adults/leaf_care_adult_${type}.png`];
+      }));
+      renderTiles("#backgrounds", (manifest?.backgrounds ?? []).map((item) => [item.name ?? item.id, item.file, "background"]));
+      renderSpritesheets(manifest);
+      renderExtraAssets(manifest);
+      renderTiles("#references", REFERENCES);
+      renderTiles("#minigame-playfields", PLAYFIELD_ASSETS);
+      renderTiles("#qa-assets", [
+        ...QA_BACKGROUND_ASSETS,
+        ...PANEL_ASSETS,
+        ...PLAYFIELD_ASSETS,
+        ...mapEntries(manifest?.minigameIcons ?? {}, EXTRA_ASSETS.minigameIcons, "assets/ui/minigames")
+      ]);
+      renderTiles("#ui-panels", PANEL_ASSETS);
+
+      async function fetchJson(path) {
+        try {
+          const response = await fetch(path, { cache: "no-store" });
+          if (!response.ok) return { status: `HTTP ${response.status}`, data: null };
+          return { status: "loaded", data: await response.json() };
+        } catch (error) {
+          return { status: `unavailable: ${error.message}`, data: null };
+        }
+      }
+
+      function renderSummary(result, manifest) {
+        const frameSize = manifest?.frameSize ?? FRAME_SIZE;
+        const items = [
+          ["Manifest", result.status],
+          ["Version", manifest?.version ?? "missing"],
+          ["Eggs", manifest?.eggs?.length ?? 0],
+          ["Children", manifest?.children?.length ?? 0],
+          ["Adults", manifest?.adults?.length ?? 0],
+          ["Spritesheets", manifest?.spritesheets?.length ?? 0],
+          ["Tutorial", objectCount(manifest?.tutorial)],
+          ["Effects", objectCount(manifest?.effects)],
+          ["Status Effects", objectCount(manifest?.statusEffects)],
+          ["Minigames", objectCount(manifest?.minigameIcons)],
+          ["Overlays", objectCount(manifest?.backgroundOverlays)],
+          ["Frames", `egg ${frameSize.egg}, child ${frameSize.child}, adult ${frameSize.adult}`]
+        ];
+        document.querySelector("#summary").replaceChildren(...items.map(summaryItem));
+      }
+
+      function renderSizeReport(result) {
+        const node = document.querySelector("#size-report");
+        const report = result.data;
+        if (!report) {
+          node.innerHTML = `<span class="state warn">missing</span> assets/asset-size-report.json ${result.status}`;
+          return;
+        }
+        const warnings = report.warnings?.length ? report.warnings : ["No size warnings in the latest report."];
+        node.innerHTML = `
+          <p><strong>Total:</strong> ${report.totalSize} / <strong>Production:</strong> ${report.productionSize}</p>
+          <ul>${warnings.map((warning) => `<li>${warning}</li>`).join("")}</ul>
+        `;
+      }
+
+      async function renderAssetStatus(manifest) {
+        const files = [
+          ...EGG_IDS.map((id) => `assets/png/eggs/${id}.png`),
+          ...(manifest?.children ?? []).map((item) => item.file),
+          ...(manifest?.adults ?? []).map((item) => item.file),
+          ...(manifest?.backgrounds ?? []).map((item) => item.file),
+          ...(manifest?.ui ?? []).flatMap((item) => [item.file, item.button, item.icon].filter(Boolean)),
+          ...Object.values(manifest?.tutorial ?? {}).map(toFile),
+          ...Object.values(manifest?.effects ?? {}).map(toFile),
+          ...Object.values(manifest?.statusEffects ?? {}).map(toFile),
+          ...Object.values(manifest?.minigameIcons ?? {}).map(toFile),
+          ...Object.values(manifest?.backgroundOverlays ?? {}).map(toFile),
+          ...QA_BACKGROUND_ASSETS.map(([, path]) => path),
+          ...PANEL_ASSETS.map(([, path]) => path),
+          ...PLAYFIELD_ASSETS.map(([, path]) => path)
+        ].filter(Boolean);
+        const checks = await Promise.all(files.map(async (path) => [path, await imageExists(path)]));
+        const missing = checks.filter(([, ok]) => !ok);
+        const node = document.querySelector("#asset-status");
+        if (!missing.length) {
+          node.innerHTML = `<span class="state ready">ready</span> All ${checks.length} manifest image paths loaded.`;
+          return;
+        }
+        node.innerHTML = `<span class="state missing">missing ${missing.length}</span><ul>${missing.map(([path]) => `<li class="path">${path}</li>`).join("")}</ul>`;
+      }
+
+      function renderSpritesheets(manifest) {
+        const samples = [
+          ["Egg hatch", "egg", "egg_leaf", "hatch"],
+          ["Child happy", "child", "leaf_child_care", "happy"],
+          ["Adult idle", "adult", "leaf_care_adult_balanced", "idle"],
+          ["Adult sleep", "adult", "drop_play_adult_wild", "sleep"]
+        ];
+        document.querySelector("#spritesheets").replaceChildren(...samples.map(([label, kind, owner, motion]) => {
+          const entry = manifest?.spritesheets?.find((item) => item.kind === kind && item.owner === owner && item.animation === motion);
+          const path = entry?.file ?? `assets/spritesheets/${kindFolder(kind)}/${owner}_${motion}.png`;
+          const frameWidth = FRAME_SIZE[kind];
+          const frames = kind === "egg" && motion === "hatch" ? 6 : 4;
+          const box = document.createElement("article");
+          box.className = "sprite-box";
+          box.innerHTML = `
+            <h3>${label}</h3>
+            <div class="sprite-stage" style="--frame-width:${frameWidth}px;--frame-height:${frameWidth}px;--sheet-width:${frameWidth * frames}px;--frames:${frames};background-image:url('${path}')"></div>
+            <p class="path">${path}</p>
+          `;
+          imageExists(path).then((exists) => {
+            if (!exists) {
+              const stage = box.querySelector(".sprite-stage");
+              stage.classList.add("missing");
+              stage.textContent = "Missing spritesheet";
+              stage.style.backgroundImage = "";
+            }
+          });
+          return box;
+        }));
+      }
+
+      function renderExtraAssets(manifest) {
+        renderTiles("#tutorial-assets", mapEntries(manifest?.tutorial, EXTRA_ASSETS.tutorial, "assets/ui/tutorial"));
+        renderTiles("#effect-assets", mapEntries(manifest?.effects, EXTRA_ASSETS.effects, "assets/ui/effects"));
+        renderTiles("#status-effect-assets", mapEntries(manifest?.statusEffects, EXTRA_ASSETS.statusEffects, "assets/ui/status-effects"));
+        renderTiles("#minigame-icon-assets", mapEntries(manifest?.minigameIcons, EXTRA_ASSETS.minigameIcons, "assets/ui/minigames"));
+        renderTiles("#background-overlay-assets", mapEntries(manifest?.backgroundOverlays, EXTRA_ASSETS.backgroundOverlays, "assets/backgrounds/overlays", "background"));
+      }
+
+      function renderTiles(selector, entries) {
+        document.querySelector(selector).replaceChildren(...entries.map(([label, path, extraClass]) => {
+          const figure = document.createElement("figure");
+          figure.className = `tile ${extraClass ?? ""}`;
+          const image = document.createElement("img");
+          image.src = path;
+          image.alt = label;
+          image.addEventListener("error", () => {
+            const fallback = document.createElement("div");
+            fallback.className = "placeholder";
+            fallback.textContent = "Missing image";
+            image.replaceWith(fallback);
+            figure.querySelector(".state").className = "state missing";
+            figure.querySelector(".state").textContent = "missing";
+          }, { once: true });
+          const caption = document.createElement("figcaption");
+          caption.innerHTML = `<h3>${label}</h3><span class="path">${path}</span><span class="state ready">ready</span>`;
+          figure.append(image, caption);
+          return figure;
+        }));
+      }
+
+      function summaryItem([label, value]) {
+        const node = document.createElement("div");
+        node.className = "summary-item";
+        node.innerHTML = `<strong>${label}</strong><span>${value}</span>`;
+        return node;
+      }
+
+      function objectCount(value) {
+        return value && typeof value === "object" ? Object.keys(value).length : 0;
+      }
+
+      function mapEntries(map, ids, prefix, extraClass = "") {
+        return ids.map((id) => {
+          const entry = map?.[id];
+          return [entry?.label ?? id, toFile(entry) ?? `${prefix}/${id}.png`, extraClass];
+        });
+      }
+
+      function toFile(value) {
+        return typeof value === "string" ? value : value?.file;
+      }
+
+      function findFile(entries = [], id) {
+        return entries.find((entry) => entry.id === id)?.file;
+      }
+
+      function kindFolder(kind) {
+        return kind === "egg" ? "eggs" : kind === "child" ? "children" : "adults";
+      }
+
+      function imageExists(path) {
+        return new Promise((resolve) => {
+          const image = new Image();
+          image.onload = () => resolve(true);
+          image.onerror = () => resolve(false);
+          image.src = `${path}?check=${Date.now()}`;
+        });
+      }
+    </script>
+  </body>
+</html>

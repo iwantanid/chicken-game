@@ -1,0 +1,18 @@
+{
+  "name": "chicken-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node tools/dev-server.mjs",
+    "check": "node tools/check-js.mjs",
+    "test": "node tests/run-tests.mjs",
+    "test:unit": "node tests/run-tests.mjs tests/unit",
+    "test:smoke": "node tests/run-tests.mjs tests/smoke",
+    "qa:phaser": "node tools/qa-phaser-flow.mjs",
+    "qa:phaser-smoke": "node tools/qa-phaser-smoke.mjs"
+  },
+  "dependencies": {
+    "phaser": "^4.0.0"
+  }
+}

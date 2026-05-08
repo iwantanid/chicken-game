@@ -1,0 +1,197 @@
+{
+    "generatedAt":  "2026-04-19T15:28:43Z",
+    "totalBytes":  389534805,
+    "totalSize":  "371.49 MB",
+    "productionBytes":  332246407,
+    "productionSize":  "316.85 MB",
+    "folderSizes":  [
+                        {
+                            "folder":  "assets/spritesheets",
+                            "files":  1008,
+                            "bytes":  222581923,
+                            "size":  "212.27 MB"
+                        },
+                        {
+                            "folder":  "assets/png",
+                            "files":  296,
+                            "bytes":  106260446,
+                            "size":  "101.34 MB"
+                        },
+                        {
+                            "folder":  "assets/_ai_sheets",
+                            "files":  21,
+                            "bytes":  49559479,
+                            "size":  "47.26 MB"
+                        },
+                        {
+                            "folder":  "assets/style",
+                            "files":  5,
+                            "bytes":  7728919,
+                            "size":  "7.37 MB"
+                        },
+                        {
+                            "folder":  "assets/ui",
+                            "files":  41,
+                            "bytes":  1723434,
+                            "size":  "1.64 MB"
+                        },
+                        {
+                            "folder":  "assets/(root)",
+                            "files":  3,
+                            "bytes":  897727,
+                            "size":  "876.69 KB"
+                        },
+                        {
+                            "folder":  "assets/backgrounds",
+                            "files":  8,
+                            "bytes":  782877,
+                            "size":  "764.53 KB"
+                        }
+                    ],
+    "largestFiles":  [
+                         {
+                             "path":  "assets/_ai_sheets/adults_stone_8x4.png",
+                             "bytes":  3112351,
+                             "size":  "2.97 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_berry_8x4.png",
+                             "bytes":  3104831,
+                             "size":  "2.96 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_moon_8x4.png",
+                             "bytes":  2974719,
+                             "size":  "2.84 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_flame_8x4.png",
+                             "bytes":  2866864,
+                             "size":  "2.73 MB"
+                         },
+                         {
+                             "path":  "assets/style/ai_target_quality.png",
+                             "bytes":  2866864,
+                             "size":  "2.73 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_cloud_8x4.png",
+                             "bytes":  2838126,
+                             "size":  "2.71 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_drop_8x4.png",
+                             "bytes":  2804368,
+                             "size":  "2.67 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_leaf_mystery_8x1.png",
+                             "bytes":  2632910,
+                             "size":  "2.51 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_spark_8x4.png",
+                             "bytes":  2606534,
+                             "size":  "2.49 MB"
+                         },
+                         {
+                             "path":  "assets/style/ui_atlas_reference.png",
+                             "bytes":  2561231,
+                             "size":  "2.44 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/ui_atlas.png",
+                             "bytes":  2561231,
+                             "size":  "2.44 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_leaf_care_8x1.png",
+                             "bytes":  2404536,
+                             "size":  "2.29 MB"
+                         },
+                         {
+                             "path":  "assets/style/reference_eggs_4x2.png",
+                             "bytes":  2298508,
+                             "size":  "2.19 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/eggs_4x2.png",
+                             "bytes":  2298508,
+                             "size":  "2.19 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_leaf_play_8x1.png",
+                             "bytes":  2233235,
+                             "size":  "2.13 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/children_leaf_4x1.png",
+                             "bytes":  2102766,
+                             "size":  "2.01 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/children_spark_4x1.png",
+                             "bytes":  1955777,
+                             "size":  "1.87 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/adults_leaf_sleep_8x1.png",
+                             "bytes":  1948505,
+                             "size":  "1.86 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/children_drop_4x1.png",
+                             "bytes":  1945520,
+                             "size":  "1.86 MB"
+                         },
+                         {
+                             "path":  "assets/_ai_sheets/children_flame_4x1.png",
+                             "bytes":  1904886,
+                             "size":  "1.82 MB"
+                         }
+                     ],
+    "firstScreen":  {
+                        "files":  [
+                                      {
+                                          "path":  "assets/manifest.json",
+                                          "bytes":  884045,
+                                          "size":  "863.33 KB"
+                                      },
+                                      {
+                                          "path":  "assets/png/eggs/egg_leaf.png",
+                                          "bytes":  299246,
+                                          "size":  "292.23 KB"
+                                      },
+                                      {
+                                          "path":  "assets/png/eggs/egg_drop.png",
+                                          "bytes":  301034,
+                                          "size":  "293.98 KB"
+                                      },
+                                      {
+                                          "path":  "assets/backgrounds/room_day.png",
+                                          "bytes":  205760,
+                                          "size":  "200.94 KB"
+                                      }
+                                  ],
+                        "totalBytes":  1690085,
+                        "totalSize":  "1.61 MB"
+                    },
+    "warnings":  [
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_stone_8x4.png (2.97 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_berry_8x4.png (2.96 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_moon_8x4.png (2.84 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_flame_8x4.png (2.73 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/style/ai_target_quality.png (2.73 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_cloud_8x4.png (2.71 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_drop_8x4.png (2.67 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_leaf_mystery_8x1.png (2.51 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_spark_8x4.png (2.49 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/style/ui_atlas_reference.png (2.44 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/ui_atlas.png (2.44 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_leaf_care_8x1.png (2.29 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/style/reference_eggs_4x2.png (2.19 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/eggs_4x2.png (2.19 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/adults_leaf_play_8x1.png (2.13 MB)",
+                     "2MB \ucd08\uacfc \ub300\ud615 \uc5d0\uc14b: assets/_ai_sheets/children_leaf_4x1.png (2.01 MB)"
+                 ]
+}

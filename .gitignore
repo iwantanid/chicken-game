@@ -1,0 +1,25 @@
+node_modules/
+tmp/
+.tmp-*/
+qa-*.png
+*.log
+
+# Generated/working asset scratch folders
+assets/tmp_adult_sanitize_preview/
+assets/tmp_clean_adult_extract_preview/
+assets/tmp_recrop_preview/
+assets/_ai_sheets/
+assets/_ai_sheets/backup_*/
+assets/png/adults/backup_*/
+assets/png/**/backup_*/
+assets/spritesheets/adults/backup_*/
+assets/spritesheets/**/backup_*/
+
+# Local task handoff archives
+task_archive/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

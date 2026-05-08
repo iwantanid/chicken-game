@@ -1,0 +1,1411 @@
+.minigame-shell {
+  display: grid;
+  grid-template-rows: auto auto auto minmax(186px, 1fr) auto;
+  gap: 7px;
+  min-height: min(580px, calc(100svh - 74px));
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/paper_panel_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 248, 236, 0.96), rgba(250, 243, 229, 0.94)),
+    linear-gradient(135deg, rgba(255, 236, 201, 0.22), transparent 42%),
+    linear-gradient(225deg, rgba(214, 235, 250, 0.12), transparent 44%);
+  padding: 8px;
+  box-shadow: var(--soft-shadow);
+}
+
+.minigame-stage-shell {
+  position: relative;
+  display: grid;
+  gap: 8px;
+}
+
+.minigame-stage {
+  position: relative;
+  display: block;
+  min-height: clamp(200px, 34svh, 292px);
+  overflow: hidden;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/paper_panel_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 236, 0.96)),
+    linear-gradient(135deg, rgba(255, 238, 196, 0.24), transparent 38%),
+    linear-gradient(225deg, rgba(213, 236, 250, 0.22), transparent 44%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.82);
+  touch-action: none;
+  user-select: none;
+  isolation: isolate;
+}
+
+.minigame-hud {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/wood_nameplate_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 249, 235, 0.9)),
+    linear-gradient(135deg, rgba(255, 240, 209, 0.24), transparent 42%);
+  padding: 9px 10px;
+  color: var(--muted);
+  box-shadow: var(--soft-shadow);
+}
+
+.minigame-hud__icon {
+  display: grid;
+  width: clamp(54px, 11vw, 68px);
+  height: clamp(54px, 11vw, 68px);
+  place-items: center;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/wood_nameplate_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #fff7cf, #fffdf7);
+  color: #7d5b26;
+  font-size: 1rem;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.minigame-hud__icon img,
+.tutorial-icon img,
+.minigame-stage__badge img,
+.minigame-result-card__badge img,
+.minigame-result-card__effect img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.minigame-hud__copy {
+  display: grid;
+  min-width: 0;
+  gap: 5px;
+}
+
+.minigame-hud__title {
+  color: var(--ink);
+  font-size: 0.94rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.minigame-hud__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.minigame-hud__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 8px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+  color: #5c4931;
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.minigame-hud__time {
+  background:
+    url("../assets/ui/panels/button_yellow_ai.png") center/100% 100% no-repeat,
+    rgba(255, 244, 188, 0.82);
+  color: #5f4620;
+}
+
+.minigame-hud__score {
+  background:
+    url("../assets/ui/panels/button_aqua_ai.png") center/100% 100% no-repeat,
+    rgba(237, 248, 255, 0.88);
+  color: #255c72;
+}
+
+.minigame-hud__grade {
+  background:
+    url("../assets/ui/panels/button_green_ai.png") center/100% 100% no-repeat,
+    rgba(242, 255, 228, 0.88);
+  color: #245f2f;
+}
+
+.minigame-status {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/paper_panel_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 249, 233, 0.96), rgba(255, 255, 255, 0.92)),
+    linear-gradient(135deg, rgba(255, 236, 201, 0.18), transparent 44%);
+  padding: 8px 10px;
+  color: #6b5230;
+  font-weight: 800;
+  box-shadow: var(--soft-shadow);
+}
+
+.minigame-status__text {
+  min-width: 0;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.minigame-status__sparkle,
+.minigame-guide__sparkle {
+  display: grid;
+  width: clamp(42px, 9vw, 56px);
+  height: clamp(42px, 9vw, 56px);
+  place-items: center;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/button_orange_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #fff3be, #fff9e0);
+  color: #8b682a;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.minigame-status__arrow,
+.minigame-guide__arrow {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  color: #8b682a;
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.minigame-tutorial {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/paper_panel_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, rgba(252, 250, 242, 0.96), rgba(240, 250, 255, 0.92)),
+    linear-gradient(135deg, rgba(214, 235, 250, 0.18), transparent 44%);
+  padding: 8px 10px;
+  color: #406b86;
+  box-shadow: var(--soft-shadow);
+}
+
+.minigame-tutorial__copy {
+  min-width: 0;
+}
+
+.minigame-tutorial__copy strong {
+  display: block;
+  color: #355d75;
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.minigame-tutorial__copy p {
+  margin: 2px 0 0;
+  color: #53798f;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tutorial-icon {
+  display: grid;
+  width: clamp(52px, 11vw, 68px);
+  min-height: clamp(48px, 11vw, 64px);
+  place-items: center;
+  font-weight: 900;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/wood_nameplate_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #fff5cc, #fffdf3);
+  color: #5f4428;
+  font-size: 0.82rem;
+  overflow: hidden;
+}
+
+.minigame-stage__decor-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 208px);
+  padding: 7px;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/paper_panel_ai.png") center/100% 100% no-repeat,
+    rgba(255, 250, 240, 0.9);
+  box-shadow: var(--soft-shadow);
+  justify-self: end;
+}
+
+.minigame-stage__badge {
+  display: grid;
+  width: clamp(38px, 9vw, 54px);
+  height: clamp(38px, 9vw, 54px);
+  place-items: center;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/button_orange_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #fff7cf, #fffdf7);
+  color: #7d5b26;
+  font-size: 0.9rem;
+  font-weight: 900;
+  overflow: hidden;
+}
+
+.minigame-stage__badge--tutorial {
+  background:
+    url("../assets/ui/panels/button_aqua_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #eef9ff, #ffffff);
+  color: #3a6a86;
+}
+
+.minigame-stage__badge--status {
+  background:
+    url("../assets/ui/panels/button_green_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #efffe8, #ffffff);
+  color: #245f2f;
+}
+
+.minigame-stage__badge--accent {
+  background:
+    url("../assets/ui/panels/button_yellow_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #fff8c9, #fffdf3);
+  color: #7d5b26;
+}
+
+.minigame-stage__caption {
+  grid-column: 1 / -1;
+  color: #6b5230;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.minigame-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/action_dock_ai.png") center/100% 100% no-repeat,
+    rgba(255, 250, 240, 0.92);
+  box-shadow: var(--soft-shadow);
+}
+
+.minigame-result-card {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  width: min(90%, 340px);
+  min-height: 208px;
+  margin: 46px auto 0;
+  place-items: center;
+  gap: 8px;
+  padding: 18px 16px;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/paper_panel_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, rgba(255, 249, 233, 0.98), rgba(255, 255, 255, 0.93)),
+    linear-gradient(135deg, rgba(255, 238, 196, 0.18), transparent 44%),
+    linear-gradient(225deg, rgba(220, 242, 228, 0.2), transparent 42%);
+  color: var(--muted);
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(44, 91, 84, 0.14);
+}
+
+.minigame-result-dialog {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 6;
+}
+
+.minigame-result-dialog__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(36, 49, 38, 0.28);
+  backdrop-filter: blur(2px);
+}
+
+.minigame-result-card__actions {
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.minigame-result-card__effect {
+  position: absolute;
+  inset: -10px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.76;
+}
+
+.minigame-result-card__badge {
+  display: grid;
+  width: clamp(62px, 15vw, 84px);
+  height: clamp(62px, 15vw, 84px);
+  place-items: center;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/button_green_ai.png") center/100% 100% no-repeat,
+    linear-gradient(180deg, #fff7cf, #fffdf7);
+  color: #7d5b26;
+  font-size: 0.9rem;
+  font-weight: 900;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.minigame-result-card strong {
+  color: #286239;
+  font-size: 1.18rem;
+  z-index: 1;
+}
+
+.minigame-result-card p {
+  margin: 0;
+  z-index: 1;
+}
+
+.result-sparkles {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  color: #5f4428;
+  font-size: 0.8rem;
+  font-weight: 900;
+  z-index: 1;
+}
+
+.result-sparkles span {
+  display: grid;
+  min-width: 42px;
+  min-height: 30px;
+  place-items: center;
+  border-radius: var(--radius);
+  background:
+    url("../assets/ui/panels/button_yellow_ai.png") center/100% 100% no-repeat,
+    rgba(255, 231, 134, 0.92);
+}
+
+.minigame-stage::before,
+.minigame-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  opacity: 0.18;
+  filter: drop-shadow(0 4px 8px rgba(60, 48, 20, 0.08));
+}
+
+.minigame-stage::before {
+  background-image: url("../assets/ui/minigames/minigame_playfields_ai_atlas.png");
+}
+
+.minigame-stage::before {
+  inset: 10px auto auto 10px;
+  width: clamp(56px, 14vw, 88px);
+  height: clamp(56px, 14vw, 88px);
+}
+
+.minigame-stage::after {
+  inset: auto 10px 10px auto;
+  width: clamp(44px, 12vw, 70px);
+  height: clamp(44px, 12vw, 70px);
+  opacity: 0.14;
+}
+
+.minigame-stage--foodCatch::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_food_catch.png");
+}
+
+.minigame-stage--foodCatch::after {
+  background-image:
+    url("../assets/ui/status-effects/hungry_bubble.png");
+}
+
+.food-catch-field {
+  background:
+    url("../assets/ui/minigames/minigame_food_catch.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/status-effects/hungry_bubble.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(180deg, #fef8df 0%, #f0fbf8 62%, #e5f5dd 100%);
+}
+
+.minigame-stage--starFollow::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_star_follow.png");
+}
+
+.minigame-stage--starFollow::after {
+  background-image:
+    url("../assets/ui/status-effects/happy_spark.png");
+}
+
+.star-field {
+  background:
+    url("../assets/ui/minigames/minigame_star_follow.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/status-effects/happy_spark.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(180deg, #fff9dc, #e9f8ff);
+}
+
+.minigame-stage--bubbleWash::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_bubble_wash.png");
+}
+
+.minigame-stage--bubbleWash::after {
+  background-image:
+    url("../assets/ui/status-effects/clean_sparkle.png");
+}
+
+.bubble-wash-field {
+  background:
+    url("../assets/ui/minigames/minigame_bubble_wash.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/status-effects/clean_sparkle.png") right 12px bottom 12px / 68px auto no-repeat,
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.48) 0 30%, transparent 48%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(232, 248, 255, 0.12)),
+    url("../assets/ui/minigames/playfield_bubble_wash_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #e9f8ff, #f6fff0);
+}
+
+.minigame-stage--blanketSet::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_blanket_set.png");
+}
+
+.minigame-stage--blanketSet::after {
+  background-image:
+    url("../assets/ui/status-effects/sleepy_zzz.png");
+}
+
+.blanket-field {
+  background:
+    url("../assets/ui/minigames/minigame_blanket_set.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/status-effects/sleepy_zzz.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(180deg, #f8fbff, #edf7e9);
+}
+
+.minigame-stage--memoryCards::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_memory_cards.png");
+}
+
+.minigame-stage--memoryCards::after {
+  background-image:
+    url("../assets/ui/effects/new_dex_badge.png");
+}
+
+.memory-card-field {
+  background:
+    url("../assets/ui/minigames/minigame_memory_cards.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/effects/new_dex_badge.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(180deg, #fffdf7, #edf9ff);
+}
+
+.minigame-stage--cloudJump::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_cloud_jump.png");
+}
+
+.minigame-stage--cloudJump::after {
+  background-image:
+    url("../assets/ui/effects/hatch_glow.png");
+}
+
+.cloud-jump-field {
+  background:
+    url("../assets/ui/minigames/minigame_cloud_jump.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/effects/hatch_glow.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(180deg, #e9f8ff, #fffdf7);
+}
+
+.minigame-stage--seedCare::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_seed_care.png");
+}
+
+.minigame-stage--seedCare::after {
+  background-image:
+    url("../assets/ui/effects/evolve_glow.png");
+}
+
+.seed-care-field {
+  background:
+    url("../assets/ui/minigames/minigame_seed_care.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/effects/evolve_glow.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(180deg, #f6fff0, #fffdf7);
+}
+
+.minigame-stage--clueFind::before {
+  background-image:
+    url("../assets/ui/minigames/minigame_clue_find.png");
+}
+
+.minigame-stage--clueFind::after {
+  background-image:
+    url("../assets/ui/effects/new_dex_badge.png");
+}
+
+.clue-find-field {
+  background:
+    url("../assets/ui/minigames/minigame_clue_find.png") left 12px top 12px / 84px auto no-repeat,
+    url("../assets/ui/effects/new_dex_badge.png") right 12px bottom 12px / 68px auto no-repeat,
+    linear-gradient(135deg, rgba(95, 191, 117, 0.12) 0 18%, transparent 18% 36%, rgba(84, 169, 216, 0.1) 36% 54%, transparent 54% 72%, rgba(247, 201, 72, 0.12) 72% 100%),
+    linear-gradient(180deg, #f6fff0, #edf9ff);
+}
+
+.result-reward-line {
+  color: #286239;
+  font-weight: 900;
+}
+
+.result-return-line {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.bubble-wash-field,
+.food-catch-field,
+.blanket-field,
+.star-field,
+.memory-card-field,
+.cloud-jump-field,
+.seed-care-field,
+.clue-find-field {
+  position: absolute;
+  inset: 0;
+}
+
+.bubble-wash-field {
+  background:
+    url("../assets/ui/minigames/minigame_bubble_wash.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/status-effects/clean_sparkle.png") right 10px bottom 10px / 48px auto no-repeat,
+    radial-gradient(circle at 50% 44%, rgba(255, 255, 255, 0.95) 0 31%, transparent 32%),
+    url("../assets/ui/minigames/playfield_bubble_wash_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #e9f8ff, #f6fff0);
+}
+
+.bubble-wash-creature {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  display: grid;
+  width: min(64%, 248px);
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 3px solid rgba(95, 191, 117, 0.42);
+  border-radius: 48% 48% 44% 44%;
+  background: linear-gradient(180deg, #dffbd5, #c6eff7);
+  color: #286239;
+  font-weight: 900;
+}
+
+.soap-spot {
+  position: absolute;
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  transform: translate(-50%, -50%) scale(var(--wash-scale, 1));
+  min-width: 34px;
+  min-height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  opacity: var(--wash-progress);
+  transition: transform 120ms ease, opacity 140ms ease, filter 120ms ease;
+}
+
+.soap-spot.is-rubbed {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9));
+}
+
+.soap-spot.is-cleaned {
+  opacity: 0;
+}
+
+.food-catch-field {
+  background:
+    url("../assets/ui/minigames/minigame_food_catch.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/status-effects/hungry_bubble.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(244, 255, 240, 0.12)),
+    url("../assets/ui/minigames/playfield_food_catch_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #fef8df 0%, #f0fbf8 62%, #e5f5dd 100%);
+}
+
+.food-catch-guide {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 1;
+  min-height: 32px;
+  padding: 6px 9px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.falling-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  width: 46px;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid rgba(36, 49, 38, 0.08);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(52, 89, 63, 0.14);
+  color: #2d6d3c;
+  font-size: 0.74rem;
+  font-weight: 900;
+  transition: opacity 140ms ease, transform 60ms linear;
+  z-index: 3;
+}
+
+.falling-item.is-food {
+  background: #fff7bf;
+}
+
+.falling-item.is-decoy {
+  background: #def4ff;
+  color: #357092;
+}
+
+.falling-item.is-caught,
+.falling-item.is-missed {
+  opacity: 0.15;
+}
+
+.food-basket {
+  position: absolute;
+  bottom: 18px;
+  display: grid;
+  width: min(140px, 42%);
+  min-height: 60px;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 3px solid #c7834a;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: #ffe2a8;
+  color: #5f4428;
+  font-weight: 900;
+  transition: left 80ms ease, transform 120ms ease;
+  z-index: 4;
+}
+
+.food-basket.is-bumped {
+  transform: translateX(-50%) translateY(4px);
+}
+
+.blanket-field {
+  background:
+    url("../assets/ui/minigames/minigame_blanket_set.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/status-effects/sleepy_zzz.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(243, 248, 255, 0.12)),
+    url("../assets/ui/minigames/playfield_blanket_set_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #f8fbff, #edf7e9);
+}
+
+.sleep-bed {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  display: grid;
+  width: min(72%, 286px);
+  height: 150px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02));
+  color: var(--muted);
+  font-weight: 900;
+}
+
+.blanket-target,
+.blanket-item {
+  position: absolute;
+  display: grid;
+  min-width: 84px;
+  min-height: 64px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 16px;
+  font-weight: 900;
+  font-size: 0.78rem;
+}
+
+.blanket-target {
+  border: 0;
+  color: rgba(101, 112, 104, 0.7);
+  background: rgba(255, 255, 255, 0.12);
+  opacity: 0.55;
+  filter: grayscale(0.2);
+}
+
+.blanket-target.is-filled {
+  opacity: 0.22;
+}
+
+.blanket-item {
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #5f4428;
+  transition: box-shadow 120ms ease, transform 120ms ease;
+}
+
+.blanket-item.is-dragging {
+  filter: drop-shadow(0 14px 24px rgba(52, 89, 63, 0.22));
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.blanket-item.is-placed {
+  filter: drop-shadow(0 10px 18px rgba(95, 191, 117, 0.2));
+}
+
+.star-field {
+  background:
+    url("../assets/ui/minigames/minigame_star_follow.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/status-effects/happy_spark.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 249, 220, 0.12)),
+    url("../assets/ui/minigames/playfield_star_follow_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #fff9dc, #e9f8ff);
+}
+
+.star-message {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  z-index: 2;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--muted);
+  font-weight: 900;
+  text-align: center;
+  pointer-events: none;
+}
+
+.star-button {
+  position: absolute;
+  display: grid;
+  width: 60px;
+  min-height: 60px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.92) 0 28%, rgba(255,247,191,0.85) 28% 56%, transparent 60%);
+  box-shadow: 0 8px 18px rgba(52, 89, 63, 0.12);
+  color: #5f4428;
+  font-weight: 900;
+  z-index: 3;
+  padding: 0;
+}
+
+.star-button.is-showing,
+.star-button.is-tapped {
+  background: radial-gradient(circle, rgba(255,255,255,1) 0 22%, rgba(247,201,72,0.92) 24% 62%, rgba(255,255,255,0.15) 70%, transparent 78%);
+  transform: translate(-50%, -50%) scale(1.12);
+  filter: drop-shadow(0 0 12px rgba(247, 201, 72, 0.72));
+}
+
+.memory-card-field {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 10px;
+  padding: 10px;
+  background:
+    url("../assets/ui/minigames/minigame_memory_cards.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/effects/new_dex_badge.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(247, 255, 250, 0.12)),
+    url("../assets/ui/minigames/playfield_memory_cards_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #fffdf7, #edf9ff);
+}
+
+.memory-card-message,
+.cloud-jump-message,
+.seed-care-message,
+.clue-find-message {
+  z-index: 2;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--muted);
+  font-weight: 900;
+  text-align: center;
+}
+
+.memory-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(66px, 1fr));
+  gap: 8px;
+  align-content: center;
+}
+
+.memory-card {
+  display: grid;
+  min-height: 76px;
+  place-items: center;
+  border: 2px solid rgba(84, 169, 216, 0.24);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,0.96), rgba(255,255,255,0.72) 42%, rgba(222,244,255,0.82) 100%),
+    linear-gradient(180deg, rgba(255,253,247,0.96), rgba(237,249,255,0.96));
+  color: #357092;
+  font-size: 0.82rem;
+  font-weight: 900;
+  box-shadow: 0 6px 14px rgba(52, 89, 63, 0.1);
+}
+
+.memory-card.is-open {
+  border-color: var(--sun);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,0.98), rgba(255,255,255,0.72) 36%, rgba(255,247,191,0.86) 100%),
+    linear-gradient(180deg, rgba(255,250,230,0.98), rgba(255,247,191,0.95));
+  color: #5f4428;
+}
+
+.memory-card.is-matched {
+  border-color: rgba(95, 191, 117, 0.7);
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255,255,255,0.98), rgba(255,255,255,0.72) 36%, rgba(223,251,213,0.86) 100%),
+    linear-gradient(180deg, rgba(244,255,223,0.98), rgba(223,251,213,0.95));
+  color: #286239;
+}
+
+.cloud-jump-field {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  padding: 10px;
+  background:
+    url("../assets/ui/minigames/minigame_cloud_jump.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/effects/hatch_glow.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(236, 250, 255, 0.12)),
+    url("../assets/ui/minigames/playfield_cloud_jump_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #e9f8ff, #fffdf7);
+}
+
+.timing-track {
+  position: relative;
+  align-self: center;
+  height: 56px;
+  margin: 0 12px;
+  border: 2px solid rgba(84, 169, 216, 0.36);
+  border-radius: var(--radius);
+  background: #ffffff;
+}
+
+.timing-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: var(--radius);
+  background: rgba(95, 191, 117, 0.36);
+}
+
+.timing-marker {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 64px;
+  min-height: 64px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px solid rgba(36, 49, 38, 0.1);
+  border-radius: var(--radius);
+  background: #def4ff;
+  color: #357092;
+  font-weight: 900;
+  box-shadow: 0 8px 18px rgba(52, 89, 63, 0.14);
+  z-index: 2;
+}
+
+.cloud-tap-area {
+  display: grid;
+  min-height: 92px;
+  place-items: center;
+  border: 2px dashed rgba(101, 112, 104, 0.3);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--muted);
+  font-weight: 900;
+  gap: 4px;
+  padding: 8px;
+}
+
+.cloud-tap-area__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.86);
+  font-size: 0.78rem;
+}
+
+.cloud-tap-area.is-pressed {
+  transform: scale(0.98);
+}
+
+.cloud-jump-stage.is-cloud-success .cloud-tap-area {
+  border-color: var(--leaf);
+  background: #f4ffdf;
+}
+
+.cloud-jump-stage.is-cloud-try .cloud-tap-area {
+  border-color: var(--sun);
+  background: #fff9dc;
+}
+
+.seed-care-field {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 10px;
+  padding: 10px;
+  background:
+    url("../assets/ui/minigames/minigame_seed_care.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/effects/evolve_glow.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(240, 255, 235, 0.12)),
+    url("../assets/ui/minigames/playfield_seed_care_ai.png") center / cover no-repeat,
+    linear-gradient(180deg, #f6fff0, #fffdf7);
+}
+
+.seed-sequence {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.seed-step,
+.seed-option {
+  display: grid;
+  min-height: 52px;
+  place-items: center;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 0.8rem;
+  padding: 6px;
+}
+
+.seed-step {
+  background: rgba(255, 255, 255, 0.42);
+  color: var(--muted);
+}
+
+.seed-step.is-current {
+  background: rgba(255, 249, 220, 0.9);
+  color: #5f4428;
+  box-shadow: 0 0 0 2px rgba(247, 201, 72, 0.42);
+}
+
+.seed-step.is-complete {
+  background: rgba(223, 251, 213, 0.94);
+  color: #286239;
+}
+
+.seed-option-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-content: center;
+}
+
+.seed-option {
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255,255,255,0.98), rgba(255,255,255,0.76) 36%, rgba(240,255,235,0.84) 100%),
+    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(240,255,235,0.92));
+  color: var(--ink);
+  box-shadow: 0 6px 14px rgba(52, 89, 63, 0.08);
+}
+
+.seed-option.is-picked {
+  background: #dffbd5;
+}
+
+.seed-option.is-soft-wrong {
+  background: #fff9dc;
+}
+
+.clue-find-field {
+  background:
+    url("../assets/ui/minigames/minigame_clue_find.png") left 10px top 10px / 60px auto no-repeat,
+    url("../assets/ui/effects/new_dex_badge.png") right 10px bottom 10px / 48px auto no-repeat,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(236, 255, 240, 0.12)),
+    url("../assets/ui/minigames/playfield_clue_find_ai.png") center / cover no-repeat,
+    linear-gradient(135deg, rgba(95, 191, 117, 0.12) 0 18%, transparent 18% 36%, rgba(84, 169, 216, 0.1) 36% 54%, transparent 54% 72%, rgba(247, 201, 72, 0.12) 72% 100%),
+    linear-gradient(180deg, #f6fff0, #edf9ff);
+}
+
+.clue-find-message {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+}
+
+.hidden-clue {
+  position: absolute;
+  display: grid;
+  width: 56px;
+  min-height: 56px;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: rgba(101, 112, 104, 0.78);
+  font-size: 0.74rem;
+  font-weight: 900;
+  box-shadow: none;
+  padding: 0;
+}
+
+@media (max-width: 360px) {
+  .minigame-shell {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .minigame-shell {
+    grid-template-rows: auto auto auto minmax(204px, 1fr) auto;
+  }
+
+  .minigame-stage {
+    min-height: clamp(204px, 36svh, 286px);
+  }
+
+  .minigame-hud {
+    grid-template-columns: 1fr;
+    padding: 8px 10px;
+  }
+
+  .minigame-hud__icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .minigame-hud__chips {
+    gap: 4px;
+  }
+
+  .minigame-hud__chip {
+    min-height: 30px;
+    padding: 4px 8px;
+    white-space: normal;
+    line-height: 1.1;
+  }
+
+  .minigame-status {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 8px 10px;
+  }
+
+  .minigame-status__sparkle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .minigame-status__arrow {
+    display: none;
+  }
+
+  .minigame-tutorial {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 8px 10px;
+  }
+
+  .minigame-guide__sparkle {
+    display: none;
+  }
+
+  .minigame-guide__arrow {
+    display: none;
+  }
+
+  .minigame-actions {
+    justify-content: stretch;
+    padding: 8px 10px;
+  }
+
+  .minigame-actions .secondary-button {
+    width: 100%;
+  }
+
+  .minigame-stage__decor-panel {
+    width: min(56%, 160px);
+  }
+
+  .memory-card-grid {
+    grid-template-columns: repeat(2, minmax(92px, 1fr));
+  }
+
+  .memory-card {
+    min-height: 76px;
+  }
+
+  .seed-sequence {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 420px) {
+  .minigame-shell {
+    grid-template-rows: auto auto auto minmax(204px, 1fr) auto;
+  }
+
+  .minigame-stage {
+    min-height: clamp(206px, 36svh, 298px);
+  }
+
+  .minigame-stage__decor-panel {
+    width: min(58%, 168px);
+  }
+
+  .minigame-status__arrow {
+    display: none;
+  }
+
+  .minigame-tutorial {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .minigame-guide__sparkle,
+  .minigame-guide__arrow {
+    display: none;
+  }
+
+  .minigame-result-card {
+    width: min(92%, 310px);
+    min-height: 188px;
+    padding: 16px 14px;
+  }
+
+  .result-sparkles {
+    flex-wrap: wrap;
+  }
+}
+
+.hidden-clue.is-found {
+  color: #5f4428;
+}
+
+.simple-placeholder-game {
+  display: grid;
+  width: min(82%, 300px);
+  min-height: 170px;
+  margin: 72px auto 0;
+  place-items: center;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--muted);
+  text-align: center;
+}
+
+.simple-placeholder-game strong {
+  color: var(--ink);
+}
+
+.simple-placeholder-game p {
+  margin: 0;
+}
+
+.simple-placeholder-game.is-touched {
+  border-color: var(--leaf);
+  background: #f4ffdf;
+}
+
+.minigame-svg,
+.creature-icon,
+.spot-icon,
+.basket-icon,
+.falling-icon,
+.star-icon,
+.card-icon,
+.seed-icon,
+.clue-icon,
+.blanket-item-icon,
+.blanket-target-icon,
+.cloud-marker-icon,
+.cloud-platform-icon,
+.sleepy-creature-icon {
+  width: min(100%, 64px);
+  height: min(100%, 64px);
+  display: block;
+}
+
+.bubble-wash-creature .creature-icon,
+.sleep-bed .sleepy-creature-icon {
+  width: min(72%, 168px);
+  height: auto;
+}
+
+.soap-spot .spot-icon,
+.falling-item .falling-icon,
+.star-button .star-icon,
+.memory-card .card-icon,
+.seed-step .seed-icon,
+.seed-option .seed-icon,
+.blanket-item .blanket-item-icon,
+.blanket-target .blanket-target-icon,
+.hidden-clue .clue-icon,
+.timing-marker .cloud-marker-icon,
+.cloud-tap-area .cloud-platform-icon {
+  width: min(74%, 54px);
+  height: min(74%, 54px);
+}
+
+.blanket-item .blanket-item-icon,
+.blanket-target .blanket-target-icon {
+  width: min(100%, 90px);
+  height: min(100%, 72px);
+}
+
+.memory-card .card-icon {
+  width: min(78%, 62px);
+  height: min(78%, 62px);
+}
+
+.memory-card .card-icon--face {
+  filter: drop-shadow(0 6px 8px rgba(84, 169, 216, 0.16));
+}
+
+.seed-step .seed-icon,
+.seed-option .seed-icon {
+  width: min(86%, 60px);
+  height: min(86%, 60px);
+}
+
+.soap-spot .spot-icon {
+  width: min(100%, 76px);
+  height: min(100%, 76px);
+  filter: drop-shadow(0 4px 10px rgba(84, 169, 216, 0.22));
+}
+
+.timing-zone--amber {
+  background: rgba(247, 201, 72, 0.28);
+}
+
+.timing-track::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border-radius: calc(var(--radius) - 2px);
+  border: 1px dashed rgba(84, 169, 216, 0.18);
+  pointer-events: none;
+}
+
+.memory-card-grid.pair-count-4 {
+  grid-template-columns: repeat(4, minmax(56px, 1fr));
+}
+
+.memory-card-grid.pair-count-6 {
+  grid-template-columns: repeat(4, minmax(52px, 1fr));
+}
+
+.memory-card {
+  padding: 6px;
+}
+
+.cloud-tap-area .cloud-platform-icon {
+  width: min(96px, 34vw);
+  height: min(96px, 34vw);
+}
+
+.hidden-clue {
+  width: clamp(64px, 20vw, 88px);
+  min-height: clamp(48px, 16vw, 64px);
+  backdrop-filter: blur(2px);
+}
+
+.hidden-clue__glow {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.92), rgba(247,201,72,0.52) 58%, transparent 74%);
+  opacity: 0.86;
+  transform: translate(-8px, -8px);
+  animation: clueBlink 1.5s ease-in-out infinite;
+}
+
+.hidden-clue .clue-icon {
+  opacity: 0.18;
+  transform: scale(0.78);
+}
+
+.hidden-clue.is-found .clue-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hidden-clue.is-found .hidden-clue__glow {
+  opacity: 0.3;
+}
+
+.blanket-item,
+.blanket-target {
+  padding: 6px;
+}
+
+.food-basket .basket-icon {
+  width: min(88px, 60%);
+  height: auto;
+}
+
+@media (max-width: 360px) {
+  .memory-card-grid.pair-count-4,
+  .memory-card-grid.pair-count-6 {
+    grid-template-columns: repeat(2, minmax(92px, 1fr));
+  }
+
+  .hidden-clue {
+    width: clamp(44px, 18vw, 62px);
+    min-height: clamp(44px, 18vw, 62px);
+  }
+}
+
+@keyframes clueBlink {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-8px, -8px) scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(-8px, -8px) scale(1.08);
+  }
+}
