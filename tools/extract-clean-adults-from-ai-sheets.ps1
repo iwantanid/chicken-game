@@ -71,9 +71,9 @@ public static class CleanAdultExtractOps
         float cellH = sheet.Height / (float)rows;
         for (int i = 0; i < outputs.Length; i++)
         {
-            float insetX = cellW * 0.025f;
-            float insetTop = cellH * 0.035f;
-            float insetBottom = cellH * 0.055f;
+            float insetX = cellW * 0.01f;
+            float insetTop = 0f;
+            float insetBottom = 0f;
             var rect = new RectangleF(
                 i * cellW + insetX,
                 row * cellH + insetTop,
